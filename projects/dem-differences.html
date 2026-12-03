@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DEM Differences | Peter Larrabee</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>DEM Differences Lab</h1>
+    <p>WATS 4930 · Fishlake National Forest, Utah</p>
+  </header>
+
+  <main>
+    <a class="back" href="../index.html">← Back to portfolio</a>
+
+    <h2>Overview</h2>
+    <p>
+      This project visualizes the differences between Digital Elevation Models
+      (DEMs) of different resolutions in the area surrounding Fishlake National
+      Forest in Utah. The goal was not only to see the differences, but to
+      understand why different resolutions are used for different purposes.
+    </p>
+
+    <figure class="figure">
+      <img src="../images/different-dem.png" alt="Fishlake National Forest shown at different DEM resolutions" onerror="this.parentElement.style.display='none'">
+      <figcaption>The same area in Fishlake National Forest at different resolutions.</figcaption>
+    </figure>
+
+    <h2>Analysis and results</h2>
+    <p>
+      I created four DEMs of the same area. The most detailed is a 0.5 meter LiDAR
+      DEM. LiDAR uses lasers to measure the distance to an object, which produces
+      very clear, high-resolution terrain. The other three are autocorrelated DEMs
+      at 5, 10, and 30 meters, which determine elevation from overlapping
+      photographs. The 5 meter version is blurrier than the LiDAR and shows random
+      bumps, likely caused by trees and other plants. The 10 and 30 meter versions
+      get progressively blurrier.
+    </p>
+
+    <div class="figure-grid">
+      <figure>
+        <img src="../images/dem-lidar-0-5m.png" alt="0.5 meter LiDAR DEM" onerror="this.parentElement.style.display='none'">
+        <figcaption>0.5 m LiDAR DEM</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/dem-5m.png" alt="5 meter autocorrelated DEM" onerror="this.parentElement.style.display='none'">
+        <figcaption>5 m autocorrelated DEM</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/dem-10m.png" alt="10 meter autocorrelated DEM" onerror="this.parentElement.style.display='none'">
+        <figcaption>10 m autocorrelated DEM</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/dem-30m.png" alt="30 meter autocorrelated DEM" onerror="this.parentElement.style.display='none'">
+        <figcaption>30 m autocorrelated DEM</figcaption>
+      </figure>
+    </div>
+
+    <p>
+      The resolutions also gave slightly different elevation data for the same
+      area. The USGS 30m DEM ranged from 1411.99 to 3705.79, while the USGS 10m DEM
+      ranged from 1411.21 to 3710.07.
+    </p>
+
+    <h2>Which resolution to use</h2>
+    <p>
+      Each model suits a different job. If you need precise elevation to map
+      something small like a stream, the 0.5 meter LiDAR is the right choice. The
+      larger the area you need to cover, the more a coarser DEM makes sense,
+      because you don't need the same level of detail across a huge area. Coarser
+      models also keep file sizes down and make data processing much easier.
+    </p>
+
+    <h2>Challenges and takeaways</h2>
+    <p>
+      This was the most difficult lab of the course for me. The website we used had
+      been updated after the assignment was written, which made some tasks harder,
+      and some of the data descriptions I found didn't match exactly what I needed,
+      so I had to look closer to confirm I had the right data. Most of these
+      problems were solved by asking for help. Comparing the same area at
+      different resolutions helped me understand why elevation models matter and
+      how much the choice of resolution changes what you see.
+    </p>
+
+    <h2>Explore more</h2>
+    <div class="links">
+      <a href="https://usu.box.com/s/4tjwink6qvtlxbh5ik872o3s7ge5llqw">Project files and data</a>
+    </div>
+  </main>
+
+  <footer>© 2026 Peter Larrabee</footer>
+</body>
+</html>

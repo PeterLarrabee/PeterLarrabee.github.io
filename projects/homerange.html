@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coyote Home Ranges | Peter Larrabee</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Coyote Home Ranges in Western Utah</h1>
+    <p>WATS 4930 · ArcGIS Pro · Python · Excel</p>
+  </header>
+
+  <main>
+    <a class="back" href="../index.html">← Back to portfolio</a>
+
+    <h2>Overview</h2>
+    <p>
+      This project maps the home ranges of coyotes in Western Utah using GPS
+      location data, displayed in ArcGIS Pro. It also looks at where coyote
+      locations are most concentrated.
+    </p>
+
+    <figure class="figure">
+      <img src="../images/homerange.png" alt="Map of general home ranges for coyotes in Western Utah" onerror="this.parentElement.style.display='none'">
+      <figcaption>General home ranges for Utah coyotes.</figcaption>
+    </figure>
+
+    <figure class="figure">
+      <img src="../images/population-core.png" alt="Map of the coyote population core in Western Utah" onerror="this.parentElement.style.display='none'">
+      <figcaption>Population core: where coyote locations are most concentrated.</figcaption>
+    </figure>
+
+    <h2>Analysis and results</h2>
+    <p>
+      Using GPS location data for Utah coyotes, I looked at how the animals use
+      space in three ways: minimum bounding geometry home ranges drawn around each
+      animal's locations, general home ranges, and population core areas at the
+      50% and 95% levels.
+    </p>
+
+    <figure class="figure">
+      <img src="../images/minimum-bounding.png" alt="Map of minimum bounding geometry home ranges for Utah coyotes" onerror="this.parentElement.style.display='none'">
+      <figcaption>Minimum bounding geometry home ranges for Utah coyotes.</figcaption>
+    </figure>
+
+    <p>
+      With the Minimum Bounding Geometry tool, I calculated the area of each
+      polygon in square kilometers. Home range size varied a lot between animals,
+      from about 9.8 km² (C28) to about 214.6 km² (C14), so the largest was more
+      than 20 times the size of the smallest.
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Animal</th><th>Area (km²)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>C02</td><td>101.3</td></tr>
+        <tr><td>C07</td><td>158.4</td></tr>
+        <tr><td>C09</td><td>52.8</td></tr>
+        <tr><td>C13</td><td>66.5</td></tr>
+        <tr><td>C14</td><td>214.6</td></tr>
+        <tr><td>C28</td><td>9.8</td></tr>
+        <tr><td>C38</td><td>128.4</td></tr>
+      </tbody>
+    </table>
+
+    <p>
+      I then exported a frequency table to Excel to work with population trends.
+      I added a column (<code>LC_Prop</code>) that divided each row's Count by the
+      total of the Count column, and a second column (<code>ExpCount</code>) that
+      multiplied those proportions by the sum of the frequency column. This gave me
+      the expected count of coyotes in each of the home ranges I had mapped.
+    </p>
+
+    <h2>Challenges and takeaways</h2>
+    <p>
+      This was the lab with the most hangups for me. I had to make sure outputs
+      were saved to a folder rather than a geodatabase, one of the input files
+      was being read incorrectly because it wasn't an Excel file, and the Kernel
+      Density tool struggled because my data was so scattered. I ended up
+      starting a new project twice. Working through those errors, along with adding
+      Python and batch processing to the workflow, made me much more confident
+      with the tools in ArcGIS Pro.
+    </p>
+
+    <h2>Data</h2>
+    <p>
+      The data includes the home range polygons and location frequency
+      information, available to download from the project repository.
+    </p>
+    <div class="links">
+      <a href="https://github.com/a02422665-cyber/WATS4930-HomeRange">Download data on GitHub</a>
+    </div>
+
+    <h2>Tools</h2>
+    <p>
+      <span class="tag">ArcGIS Pro</span>
+      <span class="tag">Python</span>
+      <span class="tag">Excel</span>
+    </p>
+  </main>
+
+  <footer>© 2026 Peter Larrabee</footer>
+</body>
+</html>

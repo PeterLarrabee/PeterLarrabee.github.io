@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utah Wildfire Risk | Peter Larrabee</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Utah Wildfire Risk</h1>
+    <p>Final Project · ArcGIS Pro</p>
+  </header>
+
+  <main>
+    <a class="back" href="../index.html">← Back to portfolio</a>
+
+    <h2>Overview</h2>
+    <p>
+      This project maps which areas of Utah are more susceptible to wildfire. It
+      started from a question: is there a relationship between higher wildfire
+      risk and where most people in Utah live? To answer it, I combined four
+      layers in ArcGIS Pro (electrical lines, slope, aspect, and fuel type) into a
+      single statewide risk map.
+    </p>
+
+    <figure class="figure">
+      <img src="../images/wildfire-risk.png" alt="Map of wildfire risk across Utah" onerror="this.parentElement.style.display='none'">
+      <figcaption>Areas of Utah by susceptibility to wildfire.</figcaption>
+    </figure>
+
+    <h2>Methods</h2>
+    <ol>
+      <li>
+        <strong>Project the data.</strong> I put all datasets in NAD 1983 UTM
+        Zone 12N, since some of my earlier calculations already used it and I
+        wanted everything lined up correctly.
+      </li>
+      <li>
+        <strong>Electrical lines.</strong> I buffered the electrical line features,
+        combined them with the Utah shapefile using the Union tool, and converted
+        the result to a raster at 30m to match my DEM. Cells inside the buffer
+        were given a value of 1 and cells outside a value of 0.
+      </li>
+      <li>
+        <strong>Slope and aspect.</strong> I used the Reclassify tool to flag
+        higher-risk areas. I treated south-facing slopes, and slopes steeper than
+        30 degrees, as being at higher risk of burning. Higher-risk slope cells
+        were set to 10 and higher-risk aspect cells to 100.
+      </li>
+      <li>
+        <strong>Fuel.</strong> My fuel dataset used FBFM codes. After researching
+        what the values represent, I isolated FBFM4, FBFM10, and FBFM12, which
+        represent areas with a lot of brush, timber, and debris, and set those
+        cells to 1000.
+      </li>
+      <li>
+        <strong>Combine and classify.</strong> I used the Raster Calculator to add
+        the four layers together. Because each layer used a different place value,
+        every cell ended up with a value from 0000 to 1111 that shows exactly which
+        combination of factors applied there. I reclassified these into risk
+        classes: cells with all four factors (1111) became class 1, cells with
+        three became class 2, and cells with two became class 3.
+      </li>
+    </ol>
+
+    <h2>Results</h2>
+    <p>
+      The final map classifies Utah by how many risk factors overlap in each cell,
+      with class 1 marking the areas where all four are present. These are the
+      areas most susceptible to wildfire in this analysis.
+    </p>
+    <!-- Add 1-2 sentences here about what the final map showed, e.g. where the highest risk areas are and how they relate to where people live. -->
+
+    <h2>Explore more</h2>
+    <div class="links">
+      <a href="https://storymaps.arcgis.com/stories/9507738b6dc24f0f8cc2a72f3fec541d">View the StoryMap</a>
+      <a href="https://usu.box.com/s/xvtkfe6877lciib12wvgbo6wtb3ic65d">Project files and data</a>
+    </div>
+
+    <h2>Tools</h2>
+    <p><span class="tag">ArcGIS Pro</span></p>
+  </main>
+
+  <footer>© 2026 Peter Larrabee</footer>
+</body>
+</html>
